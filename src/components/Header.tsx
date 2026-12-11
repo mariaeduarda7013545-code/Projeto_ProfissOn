@@ -23,8 +23,8 @@ const estilo = StyleSheet.create({
     padding: 24,
     borderRadius: 16,
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#8d8e8f",
+    borderWidth: 2,
+    borderColor: "#53d8cd",
   },
   imagem: {
     width: 120,

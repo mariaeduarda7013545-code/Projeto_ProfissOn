@@ -1,0 +1,59 @@
+//Importação TouchableOpacity para usar botão-----------------------
+import { StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
+
+//Importação LINK para usar botão-----------------------------------
+import { Link } from "expo-router";
+
+import Header from "@/components/Header";
+
+export default function HomeScreen() {
+  return (
+    <ScrollView style={estilo.container}>
+      {/* HEADER--------------------------------------------------------- */}
+      <Header />
+      <Text style={estilo.titulo}>Página Cadastro ProfissON</Text>
+
+      {/*Espaço para INPUT----------------------------------------------- */}
+      <Text>"INPUT DE CADASTRO VAI AQUI"</Text>
+
+
+      {/* Botão para ir para voltar ao index----------------------------- */}
+      <Link href="/" asChild>
+        <TouchableOpacity style={estilo.botao}>
+          <Text style={estilo.textoBotao}>voltar</Text>
+        </TouchableOpacity>
+      </Link>
+    </ScrollView>
+  );
+}
+
+const estilo = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    padding: 20,
+  },
+  titulo: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: "black",
+    marginTop: 28,
+  },
+
+  //style de botão-----------------
+  botao: {
+    backgroundColor: "black",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 20,
+    marginBottom: 20,
+    borderWidth: 5,
+    borderColor: "#53d8cd",
+  },
+  textoBotao: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});

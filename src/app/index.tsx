@@ -17,9 +17,18 @@ export default function HomeScreen() {
       {/* Botão para ir para login--------------------------------------- */}
       <Link href="/login" asChild>
         <TouchableOpacity style={estilo.botao}>
-          <Text style={estilo.textoBotao}>Próximo</Text>
+          <Text style={estilo.textoBotao}>Entrar</Text>
         </TouchableOpacity>
       </Link>
+
+      {/* Botão para ir para cadastro--------------------------------------- */}
+      <Link href="/cadastro" asChild>
+        <TouchableOpacity style={estilo.botao}>
+          <Text style={estilo.textoBotao}>Cadastrar</Text>
+        </TouchableOpacity>
+      </Link>
+
+
     </ScrollView>
   );
 }
