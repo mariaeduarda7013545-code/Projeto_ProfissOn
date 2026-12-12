@@ -5,6 +5,7 @@ import { StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
 import { Link } from "expo-router";
 
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function HomeScreen() {
   return (
@@ -16,13 +17,15 @@ export default function HomeScreen() {
       {/*Espaço para INPUT----------------------------------------------- */}
       <Text>"INPUT DE CADASTRO VAI AQUI"</Text>
 
-
       {/* Botão para ir para voltar ao index----------------------------- */}
       <Link href="/" asChild>
         <TouchableOpacity style={estilo.botao}>
           <Text style={estilo.textoBotao}>voltar</Text>
         </TouchableOpacity>
       </Link>
+
+      {/* FOOTER--------------------------------------------------------- */}
+      <Footer />
     </ScrollView>
   );
 }

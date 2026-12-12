@@ -5,6 +5,7 @@ import { StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
 import { Link } from "expo-router";
 
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function HomeScreen() {
   return (
@@ -15,7 +16,7 @@ export default function HomeScreen() {
       <Text style={estilo.titulo}>Página base ProfissON</Text>
 
       {/* Botão para ir para login--------------------------------------- */}
-      <Link href="/login" asChild>
+      <Link href="/loginUser" asChild>
         <TouchableOpacity style={estilo.botao}>
           <Text style={estilo.textoBotao}>Entrar</Text>
         </TouchableOpacity>
@@ -28,7 +29,8 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </Link>
 
-
+      {/* FOOTER--------------------------------------------------------- */}
+      <Footer />
     </ScrollView>
   );
 }
