@@ -13,7 +13,7 @@ export default function HomeScreen() {
       {/* HEADER--------------------------------------------------------- */}
       <Header />
 
-      <Text style={estilo.titulo}>Página base ProfissON</Text>
+      <Text style={estilo.titulo}>Página inicial</Text>
 
       {/* Botão para ir para login--------------------------------------- */}
       <Link href="/loginUser" asChild>
@@ -26,6 +26,13 @@ export default function HomeScreen() {
       <Link href="/cadastro" asChild>
         <TouchableOpacity style={estilo.botao}>
           <Text style={estilo.textoBotao}>Cadastrar</Text>
+        </TouchableOpacity>
+      </Link>
+
+      {/* Botão para ir para cadastro--------------------------------------- */}
+      <Link href="/loginAdmin">
+        <TouchableOpacity style={estilo.botao}>
+          <Text style={estilo.textoBotao}>Login ADM</Text>
         </TouchableOpacity>
       </Link>
 
