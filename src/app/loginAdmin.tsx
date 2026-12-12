@@ -1,5 +1,12 @@
 //Importação TouchableOpacity para usar botão-----------------------
-import { StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
+//Importação TextInput para usar INPUT-----------------------
+import {
+  StyleSheet,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+} from "react-native";
 
 //Importação LINK para usar botão-----------------------------------
 import { Link } from "expo-router";
@@ -14,8 +21,21 @@ export default function HomeScreen() {
       <Header />
       <Text style={estilo.titulo}>Login ADMINISTRADOR</Text>
 
-      {/*Espaço para INPUT----------------------------------------------- */}
-      <Text>"INPUT DE LOGIN ADMIN VAI AQUI"</Text>
+      {/*Espaço para INPUT LOGIN----------------------------------------------- */}
+      <TextInput
+        style={estilo.input}
+        placeholder="Digite seu usuário"
+        placeholderTextColor="#888"
+      />
+
+      {/*Espaço para INPUT SENHA----------------------------------------------- */}
+      <TextInput
+        style={estilo.input}
+        placeholder="Digite sua senha"
+        placeholderTextColor="#888"
+        //opção para a senha não ficar visivel--------------------
+        secureTextEntry={true}
+      />
 
       {/* Botão para ir para voltar ao index----------------------------- */}
       <Link href="/" asChild>
@@ -41,6 +61,19 @@ const estilo = StyleSheet.create({
     fontWeight: "bold",
     color: "black",
     marginTop: 28,
+    marginBottom: 20,
+  },
+
+  //style de INPUT-----------------
+  input: {
+    height: 50,
+    borderWidth: 1,
+    borderColor: "#888",
+    borderRadius: 8,
+    paddingHorizontal: 15,
+    marginBottom: 15,
+    fontSize: 16,
+    backgroundColor: "#ffffff",
   },
 
   //style de botão-----------------
