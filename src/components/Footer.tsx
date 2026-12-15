@@ -21,7 +21,7 @@ const estilo = StyleSheet.create({
   },
   texto: {
     fontSize: 12,
-    color: "black",
+    color: "white",
     textAlign: "center",
     marginTop: 12,
     marginBottom: 16,

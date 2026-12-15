@@ -19,7 +19,7 @@ export default function HomeScreen() {
     <ScrollView style={estilo.container}>
       {/* HEADER--------------------------------------------------------- */}
       <Header />
-      <Text style={estilo.titulo}>Login ADMINISTRADOR</Text>
+      <Text style={estilo.titulo}>Admin</Text>
 
       {/*Espaço para INPUT LOGIN----------------------------------------------- */}
       <TextInput
@@ -62,6 +62,7 @@ const estilo = StyleSheet.create({
     color: "black",
     marginTop: 28,
     marginBottom: 20,
+    alignSelf: "center",
   },
 
   //style de INPUT-----------------

@@ -1,10 +1,35 @@
-
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
-import { ScrollView, StyleSheet, Text, TouchableOpacity } from "react-native";
+import {
+  ScrollView,
+  StyleSheet,
+  Pressable,
+  Text,
+  TouchableOpacity,
+} from "react-native";
 
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+
+// 1. Ajuste o componente para exibir a prop {titulo}
+export function BotaoSimples({ onPress, titulo }: { onPress?: () => void; titulo: string }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={{
+        backgroundColor: "#2563eb",
+        padding: 15,
+        borderRadius: 12,
+        alignItems: "center",
+        marginTop: 20,
+      }}
+    >
+      <Text style={{ color: "white", fontWeight: "bold", fontSize: 16 }}>
+        boooooota
+      </Text>
+    </Pressable>
+  );
+}
 
 export default function HomeScreen() {
   return (
@@ -14,11 +39,8 @@ export default function HomeScreen() {
       style={estilo.container}
     >
       <ScrollView contentContainerStyle={estilo.conteudo}>
-
         {/* HEADER */}
         <Header />
-
-        
 
         {/* BOTÃO LOGIN */}
         <Link href="/loginUser" asChild>
@@ -43,7 +65,6 @@ export default function HomeScreen() {
 
         {/* FOOTER */}
         <Footer />
-
       </ScrollView>
     </LinearGradient>
   );

@@ -1,41 +1,55 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View, ImageBackground } from "react-native";
 
 export default function Header() {
   return (
     <View style={estilo.container}>
+      {/* Imagem de fundo */}
       <Image
         source={require("@/assets/images/logo.png")}
-
-        style={estilo.imagem}
-        resizeMode="contain"
+        style={estilo.imagemFundo}
+        resizeMode="stretch"
       />
 
-      <Text style={estilo.titulo}>ProfissON</Text>
+      {/* Conteúdo por cima da imagem */}
+      {/* <Text style={estilo.titulo}>ProfissON</Text>
 
-      <Text style={estilo.subtitulo}>Projeto integrador</Text>
+      <Text style={estilo.subtitulo}>Projeto integrador</Text> */}
     </View>
   );
 }
 
 const estilo = StyleSheet.create({
   container: {
-    backgroundColor: "#000000",
-    padding: 24,
-    borderRadius: 16,
-    alignItems: "center",
-    borderWidth: 2,
-    borderColor: "#53d8cd",
-  },
-  imagem: {
-    width: 120,
-    height: 120,
-    marginBottom: 10,
-  },
+  width: 250,
+  height: 250,
+  alignSelf: "center",
+
+  padding: 24,
+  borderRadius: 125,
+  alignItems: "center",
+  borderWidth: 2,
+  borderColor: "#010100",
+  overflow: "hidden",
+  position: "relative",
+  marginBottom: 15,
+},
+
+imagemFundo: {
+  position: "absolute",
+  width: "100%",
+  height: "100%",
+  top: 0,
+  left: 0,
+
+  borderRadius: 48, // Acompanha o arredondamento interno
+},
+
   titulo: {
     fontSize: 28,
     fontWeight: "bold",
     color: "white",
   },
+
   subtitulo: {
     fontSize: 14,
     color: "#888887",
