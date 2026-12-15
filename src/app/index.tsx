@@ -34,7 +34,7 @@ export function BotaoSimples({ onPress, titulo }: { onPress?: () => void; titulo
 export default function HomeScreen() {
   return (
     <LinearGradient
-      colors={["#53d8cd", "#286c70", "#101b20", "#000000"]}
+      colors={["#2991c2", "#0058f9", "#101b20", "#000000"]}
       locations={[0, 0.35, 0.75, 1]}
       style={estilo.container}
     >
@@ -95,7 +95,7 @@ const estilo = StyleSheet.create({
     marginTop: 20,
     marginBottom: 20,
     borderWidth: 2,
-    borderColor: "#53d8cd",
+    borderColor: "#fdb813",
   },
 
   textoBotao: {

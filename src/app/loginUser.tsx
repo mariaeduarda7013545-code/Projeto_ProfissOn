@@ -1,5 +1,4 @@
-//Importação TouchableOpacity para usar botão-----------------------
-//Importação TextInput para usar INPUT-----------------------
+
 import {
   StyleSheet,
   Text,
@@ -8,7 +7,7 @@ import {
   TextInput,
 } from "react-native";
 
-//Importação LINK para usar botão-----------------------------------
+import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
 
 import Header from "@/components/Header";
@@ -16,81 +15,97 @@ import Footer from "@/components/Footer";
 
 export default function HomeScreen() {
   return (
-    <ScrollView style={estilo.container}>
-      {/* HEADER--------------------------------------------------------- */}
-      <Header />
-      <Text style={estilo.titulo}>Login</Text>
+    <LinearGradient
+      colors={["#2991c2", "#0058f9", "#101b20", "#000000"]}
+      locations={[0, 0.35, 0.75, 1]}
+      style={estilo.container}
+    >
+      <ScrollView contentContainerStyle={estilo.conteudo}>
 
-      {/*Espaço para INPUT LOGIN----------------------------------------------- */}
-      <TextInput
-        style={estilo.input}
-        placeholder="Digite seu usuário"
-        placeholderTextColor="#888"
-      />
+        {/* HEADER */}
+        <Header />
 
-      {/*Espaço para INPUT SENHA----------------------------------------------- */}
-      <TextInput
-        style={estilo.input}
-        placeholder="Digite sua senha"
-        placeholderTextColor="#888"
-        //opção para a senha não ficar visivel--------------------
-        secureTextEntry={true}
-      />
+        <Text style={estilo.titulo}>Login</Text>
 
-      {/* Botão para ir para voltar ao index----------------------------- */}
-      <Link href="/" asChild>
-        <TouchableOpacity style={estilo.botao}>
-          <Text style={estilo.textoBotao}>voltar</Text>
-        </TouchableOpacity>
-      </Link>
+        {/* INPUT LOGIN */}
+        <TextInput
+          style={estilo.input}
+          placeholder="Digite seu usuário"
+          placeholderTextColor="#aaaaaa"
+        />
 
-      {/* FOOTER--------------------------------------------------------- */}
-      <Footer />
-    </ScrollView>
+        {/* INPUT SENHA */}
+        <TextInput
+          style={estilo.input}
+          placeholder="Digite sua senha"
+          placeholderTextColor="#aaaaaa"
+          secureTextEntry={true}
+        />
+
+        {/* BOTÃO VOLTAR */}
+        <Link href="/" asChild>
+          <TouchableOpacity style={estilo.botao}>
+            <Text style={estilo.textoBotao}>Voltar</Text>
+          </TouchableOpacity>
+        </Link>
+
+        {/* FOOTER */}
+        <Footer />
+
+      </ScrollView>
+    </LinearGradient>
   );
 }
 
 const estilo = StyleSheet.create({
+
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
-    padding: 20,
   },
+
+  conteudo: {
+    padding: 20,
+    flexGrow: 1,
+  },
+
   titulo: {
     fontSize: 22,
     fontWeight: "bold",
-    color: "black",
+    color: "white",
     marginTop: 28,
     marginBottom: 20,
     alignSelf: "center",
   },
 
-  //style de INPUT-----------------
+  // INPUT
   input: {
     height: 50,
     borderWidth: 1,
-    borderColor: "#888",
+    borderColor: "#2991c2",
     borderRadius: 8,
     paddingHorizontal: 15,
     marginBottom: 15,
     fontSize: 16,
-    backgroundColor: "#ffffff",
+    backgroundColor: "rgba(0, 0, 0, 0.55)",
+    color: "white",
   },
 
-  //style de botão-----------------
+  // BOTÃO
   botao: {
-    backgroundColor: "black",
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginTop: 20,
     marginBottom: 20,
-    borderWidth: 5,
-    borderColor: "#53d8cd",
+    borderWidth: 2,
+    borderColor: "#fdb813",
   },
+
   textoBotao: {
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
   },
+
 });
