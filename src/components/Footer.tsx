@@ -1,13 +1,9 @@
-import { StyleSheet, Text, Image } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
 export default function Footer() {
   return (
     <>
-      <Image
-        source={require("@/assets/images/ball.png")}
-        style={estilo.imagem}
-        resizeMode="contain"
-      />
+      
 
       <Text style={estilo.texto}>
         ProfissON - Projeto Integrador®

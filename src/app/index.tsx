@@ -1,71 +1,82 @@
-//Importação TouchableOpacity para usar botão-----------------------
-import { StyleSheet, Text, ScrollView, TouchableOpacity } from "react-native";
 
-//Importação LINK para usar botão-----------------------------------
+import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
+import { ScrollView, StyleSheet, Text, TouchableOpacity } from "react-native";
 
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 export default function HomeScreen() {
   return (
-    <ScrollView style={estilo.container}>
-      {/* HEADER--------------------------------------------------------- */}
-      <Header />
+    <LinearGradient
+      colors={["#53d8cd", "#286c70", "#101b20", "#000000"]}
+      locations={[0, 0.35, 0.75, 1]}
+      style={estilo.container}
+    >
+      <ScrollView contentContainerStyle={estilo.conteudo}>
 
-      <Text style={estilo.titulo}>Página inicial</Text>
+        {/* HEADER */}
+        <Header />
 
-      {/* Botão para ir para login--------------------------------------- */}
-      <Link href="/loginUser" asChild>
-        <TouchableOpacity style={estilo.botao}>
-          <Text style={estilo.textoBotao}>Entrar</Text>
-        </TouchableOpacity>
-      </Link>
+        
 
-      {/* Botão para ir para cadastro--------------------------------------- */}
-      <Link href="/cadastro" asChild>
-        <TouchableOpacity style={estilo.botao}>
-          <Text style={estilo.textoBotao}>Cadastrar</Text>
-        </TouchableOpacity>
-      </Link>
+        {/* BOTÃO LOGIN */}
+        <Link href="/loginUser" asChild>
+          <TouchableOpacity style={estilo.botao}>
+            <Text style={estilo.textoBotao}>Entrar</Text>
+          </TouchableOpacity>
+        </Link>
 
-      {/* Botão para ir para cadastro--------------------------------------- */}
-      <Link href="/loginAdmin">
-        <TouchableOpacity style={estilo.botao}>
-          <Text style={estilo.textoBotao}>Login ADM</Text>
-        </TouchableOpacity>
-      </Link>
+        {/* BOTÃO CADASTRO */}
+        <Link href="/cadastro" asChild>
+          <TouchableOpacity style={estilo.botao}>
+            <Text style={estilo.textoBotao}>Cadastrar</Text>
+          </TouchableOpacity>
+        </Link>
 
-      {/* FOOTER--------------------------------------------------------- */}
-      <Footer />
-    </ScrollView>
+        {/* BOTÃO ADMIN */}
+        <Link href="/loginAdmin" asChild>
+          <TouchableOpacity style={estilo.botao}>
+            <Text style={estilo.textoBotao}>Login ADM</Text>
+          </TouchableOpacity>
+        </Link>
+
+        {/* FOOTER */}
+        <Footer />
+
+      </ScrollView>
+    </LinearGradient>
   );
 }
 
 const estilo = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
-    padding: 20,
   },
+
+  conteudo: {
+    padding: 20,
+    flexGrow: 1,
+  },
+
   titulo: {
     fontSize: 22,
     fontWeight: "bold",
-    color: "black",
+    color: "white",
     marginTop: 28,
   },
 
-  //style de botão-----------------
   botao: {
-    backgroundColor: "black",
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginTop: 20,
     marginBottom: 20,
-    borderWidth: 5,
+    borderWidth: 2,
     borderColor: "#53d8cd",
   },
+
   textoBotao: {
     color: "white",
     fontSize: 16,

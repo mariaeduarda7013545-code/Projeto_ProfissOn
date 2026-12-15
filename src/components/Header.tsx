@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View, Image } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 export default function Header() {
   return (
     <View style={estilo.container}>
       <Image
-        source={require("@/assets/images/profissOn.png")}
+        source={require("@/assets/images/logo.png")}
 
         style={estilo.imagem}
         resizeMode="contain"
