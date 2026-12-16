@@ -1,6 +1,6 @@
 
- //Importação TouchableOpacity para usar botão-----------------------
- //Importação TextInput para usar INPUT-----------------------
+//Importação TouchableOpacity para usar botão-----------------------
+//Importação TextInput para usar INPUT-----------------------
 import {
   StyleSheet,
   Text,
