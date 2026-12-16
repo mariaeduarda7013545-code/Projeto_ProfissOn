@@ -31,16 +31,8 @@ export default function HomeScreen() {
         {/* INPUT NOME */}
         <TextInput
           style={estilo.input}
-          placeholder="Digite seu nome completo"
+          placeholder="Digite seu nome"
           placeholderTextColor="#aaaaaa"
-        />
-
-        {/* INPUT USUÁRIO */}
-        <TextInput
-          style={estilo.input}
-          placeholder="Crie um nome de usuário"
-          placeholderTextColor="#aaaaaa"
-          autoCapitalize="none"
         />
 
         {/* INPUT EMAIL */}
@@ -52,6 +44,14 @@ export default function HomeScreen() {
           autoCapitalize="none"
         />
 
+        {/* INPUT USUÁRIO */}
+        <TextInput
+          style={estilo.input}
+          placeholder="Crie seu nome de usuário"
+          placeholderTextColor="#aaaaaa"
+          autoCapitalize="none"
+        />
+
         {/* INPUT SENHA */}
         <TextInput
           style={estilo.input}
@@ -60,13 +60,12 @@ export default function HomeScreen() {
           secureTextEntry={true}
         />
 
-        {/* INPUT CONFIRMAR SENHA */}
-        <TextInput
-          style={estilo.input}
-          placeholder="Confirme sua senha"
-          placeholderTextColor="#aaaaaa"
-          secureTextEntry={true}
-        />
+        {/* MENSAGEM SOBRE TERMOS E PRIVACIDADE */}
+        <Text style={estilo.mensagemTermos}>
+          Ao realizar seu cadastro, você declara estar ciente dos nossos
+          Termos de Uso e da Política de Privacidade, bem como da forma
+          como seus dados pessoais serão utilizados, conforme a LGPD.
+        </Text>
 
         {/* BOTÃO VOLTAR */}
         <Link href="/" asChild>
@@ -130,5 +129,14 @@ const estilo = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
+  },
+  // STYLE DA MENSAGEM DE TERMOS
+  mensagemTermos: {
+    color: "#cccccc",
+    fontSize: 12,
+    textAlign: "center",
+    lineHeight: 18,
+    marginTop: 10,
+    marginBottom: 10,
   },
 });
