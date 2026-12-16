@@ -91,6 +91,13 @@ export default function HomeScreen() {
           <Text style={estilo.textoBotao}>Confirmar</Text>
         </TouchableOpacity>
 
+        {/* BOTÃO ESQUECI MINHA SENHA */}
+        <TouchableOpacity style={estilo.botaoEsqueciSenha}>
+          <Text style={estilo.textoEsqueciSenha}>
+            Esqueci minha senha
+          </Text>
+        </TouchableOpacity>
+
         {/* BOTÃO VOLTAR */}
         <Link href="/" asChild>
           <TouchableOpacity
@@ -154,5 +161,18 @@ const estilo = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
+  },
+
+  // BOTÃO ESQUECI MINHA SENHA
+  botaoEsqueciSenha: {
+    alignSelf: "center",
+    padding: 5,
+  },
+
+  // TEXTO DO BOTÃO ESQUECI MINHA SENHA
+  textoEsqueciSenha: {
+    color: "#fdb813",
+    fontSize: 13,
+    textDecorationLine: "underline",
   },
 });
