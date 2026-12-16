@@ -52,6 +52,43 @@ export default function HomeScreen() {
     return true;
   }
   //-----------------------------------------------------------------------------------------------
+  // Função executada ao pressionar o botão Confirmar
+  function confirmarCadastro() {
+    // Verifica se o usuário aceitou os Termos de Uso
+    if (termosAceitos === false) {
+      alert("Você precisa aceitar os Termos de Uso!");
+      return;
+    }
+
+    // Chama a função que verifica se existem campos vazios
+    if (validarCampos() === false) {
+      alert("Por favor, preencha todos os campos!");
+      return;
+    }
+
+    // Mensagem temporária para testar as validações
+    //*lembrar* Futuramente será implementado o cadastro no banco de dados
+    alert("Campos preenchidos com sucesso!");
+  }
+  //-----------------------------------------------------------------------------------------------
+  // Função para limpar os campos de cadastro
+  function limparCampos() {
+    // Limpa o campo de nome pessoal
+    setNome("");
+
+    // Limpa o campo de e-mail
+    setEmail("");
+
+    // Limpa o campo de nome de usuário
+    setNomeUsuario("");
+
+    // Limpa o campo de senha
+    setSenha("");
+
+    // Desmarca o CheckBox e bloqueia novamente os campos
+    setTermosAceitos(false);
+  }
+  //-----------------------------------------------------------------------------------------------
 
   //Return do function HomeScreen
   return (
@@ -163,6 +200,25 @@ export default function HomeScreen() {
           value={senha}
           onChangeText={setSenha}
         />
+
+        {/* BOTÕES-------------------------------------------------------------------- */}
+        {/* BOTÃO CONFIRMAR */}
+        <TouchableOpacity
+          style={estilo.botao}
+          // Executa a função de confirmação e validação do cadastro
+          onPress={confirmarCadastro}
+        >
+          <Text style={estilo.textoBotao}>Confirmar</Text>
+        </TouchableOpacity>
+
+        {/* BOTÃO LIMPAR */}
+        <TouchableOpacity
+          style={estilo.botao}
+          // Executa a função que limpa os campos e desmarca o CheckBox
+          onPress={limparCampos}
+        >
+          <Text style={estilo.textoBotao}>Limpar</Text>
+        </TouchableOpacity>
 
         {/* BOTÃO VOLTAR */}
         <Link href="/">
