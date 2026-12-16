@@ -19,7 +19,6 @@ import Footer from "@/components/Footer";
 
 export default function HomeScreen() {
   // Controla se o usuário aceitou os Termos de Uso com CheckBox
-
   // Variáveis para a validação, o botão Confirmar, botão Limpar e o CRUD.------------------------
   // false = campos bloqueados, true = campos liberados
   const [termosAceitos, setTermosAceitos] = useState(false);
@@ -221,8 +220,9 @@ export default function HomeScreen() {
         </TouchableOpacity>
 
         {/* BOTÃO VOLTAR */}
-        <Link href="/">
-          <TouchableOpacity style={estilo.botao}>
+        <Link href="/" asChild>
+          <TouchableOpacity
+            style={StyleSheet.flatten([estilo.botao,{ alignSelf: "flex-start" },])}>
             <Text style={estilo.textoBotao}>Voltar</Text>
           </TouchableOpacity>
         </Link>
