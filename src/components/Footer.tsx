@@ -1,29 +1,35 @@
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, Image, View } from "react-native";
 
 export default function Footer() {
   return (
-    <>
-      
+    <View style={estilo.footer}>
+      <Image
+        source={require("@/assets/images/logoFooter.png")}
+        style={estilo.imagem}
+        resizeMode="contain"
+      />
 
       <Text style={estilo.texto}>
         ProfissON - Projeto Integrador®
       </Text>
-    </>
+    </View>
   );
 }
 
 const estilo = StyleSheet.create({
+  footer: {
+    alignItems: "center",
+  },
+  
   imagem: {
-    width: 50,
-    height: 50,
-    alignSelf: "center",
-    marginTop: 50,
+    width: 70,
+    height: 70,
   },
   texto: {
     fontSize: 12,
     color: "white",
     textAlign: "center",
-    marginTop: 12,
+    marginTop: -10,
     marginBottom: 16,
   },
 });

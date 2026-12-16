@@ -5,7 +5,7 @@ export default function Header() {
     <View style={estilo.container}>
       {/* Imagem de fundo */}
       <Image
-        source={require("@/assets/images/logo.png")}
+        source={require("@/assets/images/logoHeader.png")}
         style={estilo.imagemFundo}
         resizeMode="stretch"
       />
@@ -25,7 +25,7 @@ const estilo = StyleSheet.create({
   alignSelf: "center",
 
   padding: 24,
-  borderRadius: 125,
+  borderRadius: 150,
   alignItems: "center",
   borderWidth: 3,
   borderColor: "black",

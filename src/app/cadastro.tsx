@@ -222,7 +222,11 @@ export default function HomeScreen() {
         {/* BOTÃO VOLTAR */}
         <Link href="/" asChild>
           <TouchableOpacity
-            style={StyleSheet.flatten([estilo.botao,{ alignSelf: "flex-start" },])}>
+            style={StyleSheet.flatten([
+              estilo.botao,
+              { alignSelf: "flex-start" },
+            ])}
+          >
             <Text style={estilo.textoBotao}>Voltar</Text>
           </TouchableOpacity>
         </Link>
