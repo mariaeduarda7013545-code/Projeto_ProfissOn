@@ -17,11 +17,58 @@ import { LinearGradient } from "expo-linear-gradient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+// Texto da demonstração. Preencha os dois dados do item 2 antes de publicar.
+const secoesTermos = [
+  {
+    "titulo": "1. Finalidade e condições de uso",
+    "texto": "O ProfissON é um projeto acadêmico de orientação profissional. Esta versão permite testar o formulário de cadastro. Ao participar, utilize dados fictícios, não informe dados de terceiros e não reutilize uma senha pessoal. Não tente acessar informações de outros participantes ou interferir no funcionamento da aplicação."
+  },
+  {
+    "titulo": "2. Quem responde pelos dados",
+    "texto": "O responsável por decidir como e para que os dados são utilizados é [NOME DO CONTROLADOR]. Para esclarecer dúvidas ou exercer seus direitos, entre em contato pelo canal [E-MAIL DE PRIVACIDADE]."
+  },
+  {
+    "titulo": "3. Dados utilizados nesta demonstração",
+    "texto": "O formulário recebe nome, e-mail, nome de usuário e senha. A tela também registra temporariamente se você marcou a caixa de aceite. Essas informações permitem liberar os campos, verificar o preenchimento e mostrar o resultado da validação. A mensagem de sucesso indica apenas que os campos passaram nessa verificação."
+  },
+  {
+    "titulo": "4. Uso das informações e prazo de conservação",
+    "texto": "Os valores digitados permanecem na memória da tela enquanto o formulário está ativo. O botão Limpar apaga os valores do formulário e desmarca a caixa de aceite. O botão Confirmar não cria uma conta, não grava esses valores em banco de dados e não os envia a serviços externos."
+  },
+  {
+    "titulo": "5. Recursos previstos e limites das recomendações",
+    "texto": "Em uma versão futura, os dados de cadastro poderão ser usados para criar e acessar a conta. As respostas aos questionários poderão ajudar a identificar interesses, sugerir profissões e acompanhar metas. As sugestões terão caráter informativo. Você continuará livre para escolher sua trajetória. Os resultados não constituirão diagnóstico psicológico nem substituirão orientação profissional especializada."
+  },
+  {
+    "titulo": "6. Bases legais e mudanças de finalidade",
+    "texto": "O tratamento de dados pessoais deve observar a Lei nº 13.709/2018 (LGPD). Antes de habilitar o cadastro real, o responsável deverá informar a base legal de cada finalidade. Quando necessário à prestação de um serviço solicitado, o tratamento poderá se fundamentar na execução de contrato ou em procedimentos preliminares a pedido do titular. Se uma finalidade depender de consentimento, ele será solicitado separadamente, de forma específica e com possibilidade de revogação. O aceite destes termos não autoriza usos indiscriminados dos dados."
+  },
+  {
+    "titulo": "7. Compartilhamento e proteção",
+    "texto": "Esta tela não encaminha os campos preenchidos a empresas de recrutamento, instituições de ensino ou ferramentas de inteligência artificial. Antes de iniciar qualquer integração que envolva dados pessoais, o responsável deverá informar as finalidades, os destinatários, eventuais transferências internacionais, os prazos de conservação e as medidas de proteção aplicáveis."
+  },
+  {
+    "titulo": "8. Crianças e adolescentes",
+    "texto": "O tratamento de dados de crianças e adolescentes deverá priorizar seu melhor interesse. Nesta demonstração, utilize apenas informações fictícias. Antes de permitir o uso de dados reais de menores de idade, o responsável deverá avaliar os riscos, adotar salvaguardas adequadas à idade e apresentar informações de fácil compreensão. Quando o tratamento de dados de crianças se apoiar em consentimento, será necessário o consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal."
+  },
+  {
+    "titulo": "9. Direitos do titular",
+    "texto": "Você pode solicitar gratuitamente a confirmação do tratamento, o acesso aos seus dados, a correção de informações e a identificação das entidades com as quais houve compartilhamento. Pode também solicitar a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei.\n\nNos casos previstos em lei, você pode pedir a portabilidade, opor-se ao tratamento irregular e solicitar a revisão de decisões tomadas exclusivamente por meios automatizados que afetem seus interesses. Se o tratamento depender de consentimento, você pode perguntar sobre as consequências de recusá-lo, revogá-lo e solicitar a eliminação dos dados tratados com essa base, ressalvadas as hipóteses legais de conservação."
+  },
+  {
+    "titulo": "10. Solicitações e atualizações",
+    "texto": "Para exercer seus direitos, use o canal indicado no item 2 e descreva seu pedido sem enviar senhas. Poderão ser solicitadas informações estritamente necessárias para confirmar sua identidade. Se o pedido não for atendido de forma satisfatória, você poderá apresentar petição à Autoridade Nacional de Proteção de Dados (ANPD). Este aviso deverá ser atualizado antes de mudanças relevantes no uso das informações."
+  }
+];
+
 export default function HomeScreen() {
   // Controla se o usuário aceitou os Termos de Uso com CheckBox
   // Variáveis para a validação, o botão Confirmar, botão Limpar e o CRUD.------------------------
   // false = campos bloqueados, true = campos liberados
   const [termosAceitos, setTermosAceitos] = useState(false);
+
+  // Controla a leitura do texto sem mudar o aceite do usuário
+  const [mostrarTermos, setMostrarTermos] = useState(false);
 
   // Armazena o nome(NOME PESSOAL) digitado pelo usuário
   const [nome, setNome] = useState("");
@@ -103,17 +150,48 @@ export default function HomeScreen() {
         {/* CHECKBOX---------------------------------------------------------------------------------------------------------------- */}
 
         {/* MENSAGEM SOBRE TERMOS E PRIVACIDADE */}
-        <Text style={estilo.mensagemTermos}>Termos de Uso e Privacidade</Text>
-
-        <Text style={estilo.mensagemTermos}>
-          O ProfissON é uma plataforma de orientação profissional com finalidade
-          educacional. Seus dados de cadastro serão utilizados para criar e
-          acessar sua conta. Suas respostas aos testes serão utilizadas para
-          identificar interesses, sugerir profissões e acompanhar seu progresso.
-          As recomendações são informativas e não substituem orientação
-          profissional especializada. Você poderá solicitar acesso, correção ou
-          exclusão dos seus dados, conforme a LGPD.
+        <Text style={estilo.tituloTermos} accessibilityRole="header">
+          Termos de Uso e Aviso de Privacidade
         </Text>
+
+        {/* O resumo permanece legível mesmo com os termos recolhidos */}
+        <Text style={estilo.mensagemTermos}>
+          Esta demonstração do ProfissON apenas valida o formulário. Use dados
+          fictícios e uma senha de teste. Nenhuma conta será criada.
+        </Text>
+
+        {/* Mostra todas as seções ou apenas duas linhas de prévia */}
+        {mostrarTermos ? (
+          secoesTermos.map((secao) => (
+            <Text key={secao.titulo} style={estilo.mensagemTermos}>
+              <Text style={estilo.subtituloTermos}>{secao.titulo}</Text>
+              {"\n"}
+              {secao.texto}
+            </Text>
+          ))
+        ) : (
+          <Text
+            style={estilo.previaTermos}
+            numberOfLines={2}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            aria-hidden={true}
+          >
+            {secoesTermos[0].texto}
+          </Text>
+        )}
+
+        {/* Alterna a leitura sem marcar ou desmarcar a caixa de aceite */}
+        <TouchableOpacity
+          style={estilo.botaoLeitura}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: mostrarTermos }}
+          onPress={() => setMostrarTermos(!mostrarTermos)}
+        >
+          <Text style={estilo.textoLeitura}>
+            {mostrarTermos ? "Ler menos" : "Ler mais"}
+          </Text>
+        </TouchableOpacity>
 
         {/* CHECKBOX DE ACEITAÇÃO DOS TERMOS DE USO */}
         <TouchableOpacity
@@ -132,7 +210,7 @@ export default function HomeScreen() {
 
           {/* Texto que fica ao lado do CheckBox */}
           <Text style={estilo.textoCheckBox}>
-            Li e aceito os Termos de Uso e estou ciente do uso dos meus dados.
+            Aceito os Termos de Uso e estou ciente do Aviso de Privacidade.
           </Text>
         </TouchableOpacity>
         {/* ---------------------------------------------------------------------------------------------------------------- */}
@@ -304,6 +382,41 @@ const estilo = StyleSheet.create({
     textAlign: "left",
     lineHeight: 19,
     marginBottom: 15,
+  },
+
+  // Destaca o título de cada seção do documento
+  subtituloTermos: {
+    fontWeight: "bold",
+    fontSize: 15,
+    lineHeight: 23,
+  },
+
+  // A sombra suave simula o desfoque das duas linhas de prévia
+  previaTermos: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: "rgba(255, 255, 255, 0.12)",
+    textShadowColor: "rgba(255, 255, 255, 0.85)",
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 4,
+  },
+
+  // Área de toque do botão de leitura
+  botaoLeitura: {
+    alignSelf: "flex-start",
+    justifyContent: "center",
+    minHeight: 44,
+    paddingHorizontal: 14,
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
+    borderRadius: 12,
+    marginVertical: 10,
+  },
+
+  // Mantém a cor de destaque dos botões do ProfissON
+  textoLeitura: {
+    color: "#fdb813",
+    fontWeight: "bold",
+    fontSize: 15,
   },
 
   // Área que mantém o CheckBox e o texto lado a lado
